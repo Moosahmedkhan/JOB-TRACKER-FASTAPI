@@ -9,3 +9,8 @@ def root():
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+from app.database import engine, Base
+from app import models
+
+Base.metadata.create_all(bind=engine)
